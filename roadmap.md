@@ -15,8 +15,10 @@ Objetivo: escena Unity VR con interacciones XR generales y overlay de rendimient
 
 ## Paso 0. Proyecto base
 
-- Crear proyecto Unity 6 LTS (última LTS en Unity Hub), plantilla URP 3D.
-- Instalar: XR Interaction Toolkit, OpenXR Plugin, Input System, XR Device Simulator.
+- Proyecto Unity 6.5 (6000.5.8f1, no es LTS; decisión: se mantiene esta versión), plantilla URP 3D.
+- Instalar: XR Interaction Toolkit 3.5.1, OpenXR Plugin 1.17.0, Input System 1.20.0 (ya presente). XR Plug-in Management 4.5.4 entra como dependencia de OpenXR (4.5.1 falla en 6000.5: requiere `com.unity.modules.vr`). Ya están en `Packages/manifest.json`.
+- XR Device Simulator: es un Sample del paquete XR Interaction Toolkit, no un paquete. Importado en `Assets/Samples/XR Interaction Toolkit/3.5.1/` (junto con Starter Assets, sin DemoScene).
+- OpenXR activo para Standalone vía `Assets/XR/`. Escena `Assets/Scenes/XRSandbox.unity` en Build Settings.
 - Project Settings > XR Plug-in Management: activar OpenXR.
 - Escena `XRSandbox` con XR Origin, suelo y luz.
 - `.gitignore` de Unity. Sin commits hasta que lo pidas.
@@ -54,6 +56,8 @@ TEST NOW: tras importar, el objeto mide lo indicado frente al XR Origin.
 - Los tres objetos llevan Rigidbody, collider y XR Grab Interactable.
 - Ligero: movement type Instantaneous. Pesado: Velocity Tracking, para que se note el peso al seguir la mano.
 - La masa es la única diferencia física entre ligero y pesado.
+- El retraso visible del pesado sale del suavizado de posición y rotación (Velocity Tracking por sí solo ignora la masa al seguir la mano).
+- Modelos en `Assets/Models/`; objetos en `XRSandbox` bajo `Grabbables`, sobre `Work Table`.
 
 TEST NOW: agarrar y soltar el pesado. Debe ir con retraso frente a la mano.
 
