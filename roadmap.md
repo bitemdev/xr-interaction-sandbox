@@ -88,7 +88,7 @@ TEST NOW: pulsar el botón y mover el slider. La luz cambia.
 ## Paso 6. Overlay de rendimiento
 
 - `PerformanceOverlay`: tiempo de frame (ms) y draw calls (ProfilerRecorder, categoría Render).
-- Canvas head-locked, pequeño, en la esquina inferior izquierda de la vista. Se activa/desactiva con un botón del controlador izquierdo (InputActionReference).
+- Canvas head-locked, pequeño, en la esquina superior derecha de la vista. Se activa/desactiva con un botón del controlador izquierdo (InputActionReference).
 
 TEST NOW: alternar el overlay con el botón. Muestra frame time y draw calls.
 
